@@ -1,0 +1,27 @@
+name: Cross-browser checks
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Playwright and browsers
+        run: |
+          npm init -y >/dev/null
+          npm install --no-save playwright@latest
+          npx playwright install --with-deps chromium firefox webkit
+
+      - name: Check the published site in Chromium, Firefox and WebKit
+        run: node .github/tests/cross-browser.mjs https://cla1dy.github.io/sapience/

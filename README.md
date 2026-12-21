@@ -97,30 +97,34 @@ project/
 - Брейкпоинты: **600 px** (планшет), **900 px** (небольшой десктоп и таблица), **1200 px** (широкий экран, поиск и жанры в одну строку). Каталог — компактные горизонтальные карточки: 1 колонка на мобильном, 2 на планшете и 3 на широком экране. Форма «Добавить свою книгу» вынесена под каталог.
 - Учитывается `prefers-reduced-motion`.
 
+## Проверки
+
+- **W3C HTML:** W3C Nu Html Checker 26.12.17 — 0 ошибок и 0 предупреждений для live-HTML (локальный запуск официального `vnu.jar`; онлайн-сервис validator.w3.org в момент проверки отдавал 503).
+- **W3C CSS:** W3C CSS Validator — 0 ошибок, CSS3.
+- **Lighthouse / PageSpeed Insights (mobile):** Performance 100, Accessibility 100, Best Practices 100, SEO 100 (Lighthouse 13.9.0); FCP 0,9 с, LCP 1,9 с, TBT 0 мс, CLS 0, Speed Index 1,2 с.
+- **Консоль:** 0 ошибок при загрузке и работе с каталогом, корзиной, формой и таблицей дневника.
+- **Кроссбраузерность:** автоматический workflow `.github/workflows/cross-browser.yml` («Actions → Cross-browser checks → Run workflow») прогоняет сценарии в Chromium, Firefox и WebKit (движки Chrome/Edge, Firefox и Safari) на опубликованном сайте; отчёт — в логе Actions.
+- **Адаптив и сценарии:** 28/28 функциональных проверок, ширины 320–1920 px без горизонтальных переполнений, три брейкпоинта 600 / 900 / 1200 px.
+
 ## Публикация на GitHub Pages
 
 Сайт опубликован: **https://cla1dy.github.io/sapience/** (HTTPS, GitHub Actions). Репозиторий: **https://github.com/cla1dy/sapience**.
 
-1. Создайте пустой репозиторий `sapience` на GitHub и привяжите его:
+Репозиторий уже создан и привязан к `origin`, Pages работает через **GitHub Actions** (`.github/workflows/pages.yml`), `og:image` прописан абсолютным URL. Для обновления сайта достаточно:
 
-   ```bash
-   git remote add origin https://github.com/cla1dy/sapience.git
-   git push -u origin main
-   ```
+```bash
+git add .
+git commit -m "update: описание изменений"
+git push
+```
 
-2. В репозитории откройте **Settings → Pages → Build and deployment** и выберите **GitHub Actions** (workflow `.github/workflows/pages.yml` уже в проекте). Альтернатива: **Deploy from a branch → main → / (root)**.
-3. Через 1–2 минуты сайт откроется по адресу `https://cla1dy.github.io/sapience/`, HTTPS включится автоматически.
-4. После появления домена обновите `og:image` в `index.html` на абсолютный URL:
-
-   ```html
-   <meta property="og:image" content="https://cla1dy.github.io/sapience/assets/images/og-cover.webp">
-   ```
+Через 1–2 минуты GitHub Pages пересоберётся, сайт откроется по адресу `https://cla1dy.github.io/sapience/` с HTTPS.
 
 ## Что заменить перед сдачей
 
 - **ФИО и группа** уже указаны: Мозолевский Вячеслав Сергеевич, БПИ24-4-РП-1.
 - **Данные автора:** фото лежит в `assets/images/avatar.webp`, город, увлечения и любимый предмет уже указаны. Номер в списке пока стоит как «уточняется» — замените его в `index.html` (блок `#author`) на фактический номер.
-- **Макет Figma:** [Sapience — макет](https://www.figma.com/design/L2xx3gt04FMLmjfVO6g9zk/Sapience-%E2%80%94-%D0%BC%D0%B0%D0%BA%D0%B5%D1%82) — доступен по ссылке для просмотра. Страницы: `Desktop · 1440` (полная главная со всеми секциями), `Mobile · 390` (полная мобильная версия), `Components` (палитра, типографика, компоненты и состояния). Всё на слоях; исходники, плагин и превью лежат в `design/`.
+- **Макет Figma:** [Sapience — макет](https://www.figma.com/design/L2xx3gt04FMLmjfVO6g9zk/Sapience-%E2%80%94-%D0%BC%D0%B0%D0%BA%D0%B5%D1%82) — доступен по ссылке для просмотра (`Anyone can view`). Страницы: `Desktop · 1440` (полная главная со всеми секциями), `Mobile · 390` (полная мобильная версия), `Components` (палитра, типографика, компоненты и состояния). Карточки, шрифты и таблица перенесены 1:1 с DOM сайта. Dev Mode / Inspect в бесплатном тарифе Figma закрыт предложением перейти на Professional, поэтому техспецификация снята с панели Design (X/Y, W/H, шрифт, размер, цвет, заливка) и страницы Components (размеры, радиусы, отступы, состояния). Исходники и превью лежат в `design/`.
 - **Паспорт проекта:** готовые файлы `PASSPORT.DOCX` и `PASSPORT.pdf` лежат в папке проекта. Таблица данных оформлена как в примере (ФИО, группа, город, увлечения, фото, тип сайта, цветовая схема): строка «Номер в списке» убрана, поле «Фото» заполнено текстом, а само фото используется на сайте как аватар. Ссылки на Figma и GitHub уже вписаны.
 - **Ссылки:** репозиторий — https://github.com/cla1dy/sapience, сайт — https://cla1dy.github.io/sapience/ (после пуша и деплоя).
 
@@ -134,5 +138,6 @@ project/
 
 - `feat: собрать сайт книжного магазина Sapience` — вёрстка, стили, логика, изображения и шрифты.
 - `docs: описать запуск и публикацию в README` — README, `.gitignore`, workflow для GitHub Pages.
+- `docs: отметить публикацию сайта на GitHub Pages` — ссылки, паспорт, финальные проверки.
 
-Скриншоты, паспорт проекта и финальные проверки будут добавлены отдельным этапом после утверждения сайта.
+Паспорт проекта (`PASSPORT.DOCX`, `PASSPORT.pdf`), скриншоты и исходники макета (`design/`) лежат в проекте.
