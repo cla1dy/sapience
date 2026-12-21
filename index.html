@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sapience — книжный магазин с авторской подборкой</title>
+  <meta name="description" content="Sapience — учебный сайт книжного магазина: 10 книг, фильтр по жанрам, поиск, корзина, читательский дневник и форма заказа. Проект студента группы БПИ24-4-РП-1 Вячеслава Мозолевского.">
+  <meta name="theme-color" content="#f4eee3">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Sapience">
+  <meta property="og:title" content="Sapience — книги, которые хочется оставить себе">
+  <meta property="og:description" content="Небольшой книжный магазин: 10 книг, живой поиск, корзина и оформление заказа.">
+  <meta property="og:image" content="assets/images/og-cover.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/golos-text-400-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/lora-700-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.min.css">
+  <script src="js/script.min.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <svg class="svg-sprite" aria-hidden="true" width="0" height="0" focusable="false">
+    <symbol id="icon-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 8h14l-1.1 11.5a1 1 0 0 1-1 .9H7.1a1 1 0 0 1-1-.9L5 8Z"/>
+      <path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="6.5"/>
+      <path d="m16 16 4.5 4.5"/>
+    </symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5"/>
+    </symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19.5v-15M5.5 11 12 4.5 18.5 11"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
+  </svg>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="logo" href="#top">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32">
+            <path d="M5 7.5c4-1.2 7.5-.8 11 1.3 3.5-2.1 7-2.5 11-1.3v17c-4-1.2-7.5-.8-11 1.3-3.5-2.1-7-2.5-11-1.3v-17Z" fill="#fff8eb"/>
+            <path d="M16 8.8v17" stroke="#a84520" stroke-width="1.6"/>
+            <path d="M8.5 12.5h5M18.5 12.5h5M8.5 16.5h5M18.5 16.5h5M8.5 20.5h3.5M20 20.5h3.5" stroke="#a84520" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="logo__text">
+          <span class="logo__name">Sapience</span>
+          <span class="logo__sub">книжный магазин</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="siteNav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#catalog">Каталог</a></li>
+          <li><a class="nav__link" href="#diary">Дневник</a></li>
+          <li><a class="nav__link" href="#order">Заказ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button class="cart-link" id="cartOpen" type="button" aria-label="Корзина 0 — открыть" aria-haspopup="dialog" aria-controls="cart">
+          <svg class="icon" aria-hidden="true"><use href="#icon-cart"></use></svg>
+          <span class="cart-link__label">Корзина</span>
+          <span class="cart-link__count" id="cartCount">0</span>
+        </button>
+        <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="siteNav">
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="section catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="container">
+        <h1 class="visually-hidden" id="catalog-title">Sapience — каталог книг</h1>
+        <h2 class="visually-hidden">Книги в каталоге</h2>
+
+        <div class="catalog__panel">
+          <div class="catalog__toolbar">
+            <div class="search">
+              <label class="visually-hidden" for="catalogSearch">Поиск книги по названию или автору</label>
+              <svg class="icon search__icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+              <input class="search__input" id="catalogSearch" type="search" name="q" placeholder="Название или автор" autocomplete="off">
+              <button class="search__clear" id="searchClear" type="button" aria-label="Очистить поиск" hidden>
+                <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+              </button>
+            </div>
+          </div>
+          <div class="catalog__filters" role="group" aria-label="Фильтр книг по жанру">
+            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Все</button>
+            <button class="filter-btn" type="button" data-filter="prose" aria-pressed="false">Проза</button>
+            <button class="filter-btn" type="button" data-filter="detective" aria-pressed="false">Детектив</button>
+            <button class="filter-btn" type="button" data-filter="scifi" aria-pressed="false">Фантастика</button>
+            <button class="filter-btn" type="button" data-filter="fantasy" aria-pressed="false">Фэнтези</button>
+            <button class="filter-btn" type="button" data-filter="nonfiction" aria-pressed="false">Нон-фикшн</button>
+            <button class="filter-btn" type="button" data-filter="poetry" aria-pressed="false">Поэзия</button>
+          </div>
+        </div>
+
+        <div class="catalog__grid" id="catalogGrid">
+          <article class="book-card" data-id="master" data-title="Мастер и Маргарита" data-author="Михаил Булгаков" data-genre="prose" data-price="690" data-available="true">
+            <div class="book-card__cover">
+              <img class="book-card__img" src="assets/images/cover-master.webp" alt="Обложка книги «Мастер и Маргарита» Михаила Булгакова" width="600" height="900" loading="lazy" decoding="async">
+            </div>
+            <div class="book-card__body">
+              <p class="book-card__genre">Проза</p>
+              <h3 class="book-card__title">Мастер и Маргарита</h3>
+              <p class="book-card__author">Михаил Булгаков</p>
+              <div class="book-card__footer">
+                <p class="book-card__price">690 ₽</p>
+                <button class="btn btn--card" type="button" data-action="add-to-cart" aria-label="В корзину — добавить книгу «Мастер и Маргарита» в корзину">В корзину</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card" data-id="solitude" data-title="Сто лет одиночества" data-author="Габриэль Гарсиа Маркес" data-genre="prose" data-price="790" data-available="true">
+            <div class="book-card__cover">
+              <img class="book-card__img" src="assets/images/cover-solitude.webp" alt="Обложка книги «Сто лет одиночества» Габриэля Гарсиа Маркеса" width="600" height="900" loading="lazy" decoding="async">
+            </div>
+            <div class="book-card__body">
+              <p class="book-card__genre">Проза</p>
+              <h3 class="book-card__title">Сто лет одиночества</h3>
+              <p class="book-card__author">Габриэль Гарсиа Маркес</p>
+              <div class="book-card__footer">
+                <p class="book-card__price">790 ₽</p>
+                <button class="btn btn--card" type="button" data-action="add-to-cart" aria-label="В корзину — добавить книгу «Сто лет одиночества» в корзину">В корзину</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card" data-id="picnic" data-title="Пикник на обочине" data-author="Аркадий и Борис Стругацкие" data-genre="scifi" data-price="560" data-available="true">
+            <div class="book-card__cover">
+              <img class="book-card__img" src="assets/images/cover-picnic.webp" alt="Обложка книги «Пикник на обочине» Аркадия и Бориса Стругацких" width="600" height="900" loading="lazy" decoding="async">
+            </div>
+            <div class="book-card__body">
+              <p class="book-card__genre">Фантастика</p>
+              <h3 class="book-card__title">Пикник на обочине</h3>
+              <p class="book-card__author">Аркадий и Борис Стругацкие</p>
+              <div class="book-card__footer">
+                <p class="book-card__price">560 ₽</p>
+                <button class="btn btn--card" type="button" data-action="add-to-cart" aria-label="В корзину — добавить книгу «Пикник на обочине» в корзину">В корзину</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card" data-id="express" data-title="Убийство в «Восточном экспрессе»" data-author="Агата Кристи" data-genre="detective" data-price="540" data-available="true">
+            <div class="book-card__cover">
+              <img class="book-card__img" src="assets/images/cover-express.webp" alt="Обложка книги «Убийство в „Восточном экспрессе“» Агаты Кристи" width="600" height="900" loading="lazy" decoding="async">
+            </div>
+            <div class="book-card__body">
+              <p class="book-card__genre">Детектив</p>
+              <h3 class="book-card__title">Убийство в «Восточном экспрессе»</h3>
+              <p class="book-card__author">Агата Кристи</p>
+              <div class="book-card__footer">
+                <p class="book-card__price">540 ₽</p>
+                <button class="btn btn--card" type="button" data-action="add-to-cart" aria-label="В корзину — добавить книгу «Убийство в «Восточном экспрессе»» в корзину">В корзину</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card" data-id="flowers" data-title="Цветы для Элджернона" data-author="Дэниел Киз" data-genre="scifi" data-price="620" data-available="true">
+            <div class="book-card__cover">
+              <img class="book-card__img" src="assets/images/cover-flowers.webp" alt="Обложка книги «Цветы для Элджернона» Дэниела Киза" width="600" height="900" loading="lazy" decoding="async">
+            </div>
+            <div class="book-card__body">
+              <p class="book-card__genre">Фантастика</p>
+              <h3 class="book-card__title">Цветы для Элджернона</h3>
+              <p class="book-card__author">Дэниел Киз</p>
+              <div class="book-card__footer">
+                <p class="book-card__price">620 ₽</p>
+                <button class="btn btn--card" type="button" data-action="add-to-cart" aria-label="В корзину — добавить книгу «Цветы для Элджернона» в корзину">В корзину</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card" data-id="dune" data-title="Дюна" data-author="Фрэнк Герберт" data-genre="scifi" data-price="890" data-available="true">
+            <div class="book-card__cover">
+              <img class="book-card__img" src="assets/images/cover-dune.webp" alt="Обложка книги «Дюна» Фрэнка Герберта" width="600" height="900" loading="lazy" decoding="async">
+            </div>
+            <div class="book-card__body">
+              <p class="book-card__genre">Фантастика</p>
+              <h3 class="book-card__title">Дюна</h3>
+              <p class="book-card__author">Фрэнк Герберт</p>
+              <div class="book-card__footer">
+                <p class="book-card__price">890 ₽</p>
+                <button class="btn btn--card" type="button" data-action="add-to-cart" aria-label="В корзину — добавить книгу «Дюна» в корзину">В корзину</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card" data-id="hobbit" data-title="Хоббит, или Туда и обратно" data-author="Джон Рональд Руэл Толкин" data-genre="fantasy" data-price="570" data-available="true">
+            <div class="book-card__cover">
+              <img class="book-card__img" src="assets/images/cover-hobbit.webp" alt="Обложка книги «Хоббит, или Туда и обратно» Джона Рональда Руэла Толкина" width="600" height="900" loading="lazy" decoding="async">
+            </div>
+            <div class="book-card__body">
+              <p class="book-card__genre">Фэнтези</p>
+              <h3 class="book-card__title">Хоббит, или Туда и обратно</h3>
+              <p class="book-card__author">Джон Рональд Руэл Толкин</p>
+              <div class="book-card__footer">
+                <p class="book-card__price">570 ₽</p>
+                <button class="btn btn--card" type="button" data-action="add-to-cart" aria-label="В корзину — добавить книгу «Хоббит, или Туда и обратно» в корзину">В корзину</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card" data-id="potter" data-title="Гарри Поттер и философский камень" data-author="Джоан Роулинг" data-genre="fantasy" data-price="760" data-available="true">
+            <div class="book-card__cover">
+              <img class="book-card__img" src="assets/images/cover-potter.webp" alt="Обложка книги «Гарри Поттер и философский камень» Джоан Роулинг" width="600" height="900" loading="lazy" decoding="async">
+            </div>
+            <div class="book-card__body">
+              <p class="book-card__genre">Фэнтези</p>
+              <h3 class="book-card__title">Гарри Поттер и философский камень</h3>
+              <p class="book-card__author">Джоан Роулинг</p>
+              <div class="book-card__footer">
+                <p class="book-card__price">760 ₽</p>
+                <button class="btn btn--card" type="button" data-action="add-to-cart" aria-label="В корзину — добавить книгу «Гарри Поттер и философский камень» в корзину">В корзину</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card" data-id="sapiens" data-title="Sapiens. Краткая история человечества" data-author="Юваль Ной Харари" data-genre="nonfiction" data-price="840" data-available="true">
+            <div class="book-card__cover">
+              <img class="book-card__img" src="assets/images/cover-sapiens.webp" alt="Обложка книги «Sapiens. Краткая история человечества» Юваля Ноя Харари" width="600" height="900" loading="lazy" decoding="async">
+            </div>
+            <div class="book-card__body">
+              <p class="book-card__genre">Нон-фикшн</p>
+              <h3 class="book-card__title">Sapiens. Краткая история человечества</h3>
+              <p class="book-card__author">Юваль Ной Харари</p>
+              <div class="book-card__footer">
+                <p class="book-card__price">840 ₽</p>
+                <button class="btn btn--card" type="button" data-action="add-to-cart" aria-label="В корзину — добавить книгу «Sapiens. Краткая история человечества» в корзину">В корзину</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card" data-id="tsvetaeva" data-title="Стихотворения" data-author="Марина Цветаева" data-genre="poetry" data-price="610" data-available="true">
+            <div class="book-card__cover">
+              <img class="book-card__img" src="assets/images/cover-tsvetaeva.webp" alt="Обложка сборника «Стихотворения» Марины Цветаевой" width="600" height="900" loading="lazy" decoding="async">
+            </div>
+            <div class="book-card__body">
+              <p class="book-card__genre">Поэзия</p>
+              <h3 class="book-card__title">Стихотворения</h3>
+              <p class="book-card__author">Марина Цветаева</p>
+              <div class="book-card__footer">
+                <p class="book-card__price">610 ₽</p>
+                <button class="btn btn--card" type="button" data-action="add-to-cart" aria-label="В корзину — добавить книгу «Стихотворения» Марины Цветаевой в корзину">В корзину</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="catalog__empty" id="catalogEmpty" hidden>
+          <p class="catalog__empty-title">Ничего не нашлось</p>
+          <p class="catalog__empty-text">Попробуйте изменить запрос или выбрать другой жанр.</p>
+          <button class="btn btn--ghost" id="resetFilters" type="button">Сбросить фильтры</button>
+        </div>
+        <details class="add-book" id="addBook">
+          <summary class="add-book__summary">
+            <span class="add-book__plus" aria-hidden="true">+</span>
+            <span>Добавить свою книгу в каталог</span>
+          </summary>
+          <form class="add-book__form" id="addBookForm" novalidate>
+            <div class="add-book__grid">
+              <div class="field">
+                <label class="field__label" for="bookTitle">Название</label>
+                <input class="field__input" id="bookTitle" name="bookTitle" type="text" required minlength="2" maxlength="60" placeholder="Например, «Тихий сад»" aria-describedby="bookTitleError">
+                <p class="field__error" id="bookTitleError"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="bookAuthor">Автор</label>
+                <input class="field__input" id="bookAuthor" name="bookAuthor" type="text" required minlength="2" maxlength="60" placeholder="Имя и фамилия" aria-describedby="bookAuthorError">
+                <p class="field__error" id="bookAuthorError"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="bookGenre">Жанр</label>
+                <select class="field__input field__select" id="bookGenre" name="bookGenre" required aria-describedby="bookGenreError">
+                  <option value="" selected disabled>Выберите жанр</option>
+                  <option value="prose">Проза</option>
+                  <option value="detective">Детектив</option>
+                  <option value="scifi">Фантастика</option>
+                  <option value="fantasy">Фэнтези</option>
+                  <option value="nonfiction">Нон-фикшн</option>
+                  <option value="poetry">Поэзия</option>
+                </select>
+                <p class="field__error" id="bookGenreError"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="bookPrice">Цена, ₽</label>
+                <input class="field__input" id="bookPrice" name="bookPrice" type="number" required min="100" max="5000" step="10" placeholder="от 100 до 5000" aria-describedby="bookPriceError">
+                <p class="field__error" id="bookPriceError"></p>
+              </div>
+            </div>
+            <div class="add-book__footer">
+              <button class="btn btn--primary" type="submit">Добавить в каталог</button>
+              <p class="add-book__status" id="addBookStatus" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </details>
+
+        <p class="catalog__disclaimer">Цены и наличие книг — часть учебного проекта и не являются публичной офертой.</p>
+      </div>
+    </section>
+
+
+    <section class="section diary" id="diary" aria-labelledby="diary-title">
+      <div class="container">
+        <div class="section__head section__head--dark">
+          <div>
+            <h2 class="section__title" id="diary-title">Десять книг, которые я советую</h2>
+          </div>
+          <p class="section__lead">Личная подборка с оценками. Кнопка в последнем столбце скрывает книгу из каталога или возвращает её обратно.</p>
+        </div>
+
+        <div class="table-card">
+          <div class="table-wrap">
+            <table class="diary-table" id="diaryTable">
+              <caption class="visually-hidden">Читательский дневник: десять книг с жанром, количеством страниц и оценкой</caption>
+              <thead>
+                <tr>
+                  <th scope="col" rowspan="2">№</th>
+                  <th scope="col" rowspan="2">Книга</th>
+                  <th scope="col" rowspan="2">Автор</th>
+                  <th scope="colgroup" colspan="2">Информация</th>
+                  <th scope="col" rowspan="2">Оценка</th>
+                  <th scope="col" rowspan="2">В каталоге</th>
+                </tr>
+                <tr>
+                  <th scope="col">Жанр</th>
+                  <th scope="col">Страниц</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="diary-table__num">01</td>
+                  <th scope="row" class="diary-table__book">Мастер и Маргарита</th>
+                  <td data-label="Автор">Михаил Булгаков</td>
+                  <td data-label="Жанр"><span class="genre-tag">Проза</span></td>
+                  <td data-label="Страниц">480</td>
+                  <td><span class="score">10</span></td>
+                  <td><button class="table-btn is-shown" type="button" data-action="toggle-card" data-card="master" aria-pressed="true" aria-label="Показана — скрыть книгу «Мастер и Маргарита» в каталоге">Показана</button></td>
+                </tr>
+                <tr>
+                  <td class="diary-table__num">02</td>
+                  <th scope="row" class="diary-table__book">Сто лет одиночества</th>
+                  <td data-label="Автор">Габриэль Гарсиа Маркес</td>
+                  <td data-label="Жанр"><span class="genre-tag">Проза</span></td>
+                  <td data-label="Страниц">480</td>
+                  <td><span class="score">10</span></td>
+                  <td><button class="table-btn is-shown" type="button" data-action="toggle-card" data-card="solitude" aria-pressed="true" aria-label="Показана — скрыть книгу «Сто лет одиночества» в каталоге">Показана</button></td>
+                </tr>
+                <tr>
+                  <td class="diary-table__num">03</td>
+                  <th scope="row" class="diary-table__book">Пикник на обочине</th>
+                  <td data-label="Автор">Аркадий и Борис Стругацкие</td>
+                  <td data-label="Жанр"><span class="genre-tag">Фантастика</span></td>
+                  <td data-label="Страниц">224</td>
+                  <td><span class="score">9</span></td>
+                  <td><button class="table-btn is-shown" type="button" data-action="toggle-card" data-card="picnic" aria-pressed="true" aria-label="Показана — скрыть книгу «Пикник на обочине» в каталоге">Показана</button></td>
+                </tr>
+                <tr>
+                  <td class="diary-table__num">04</td>
+                  <th scope="row" class="diary-table__book">Убийство в «Восточном экспрессе»</th>
+                  <td data-label="Автор">Агата Кристи</td>
+                  <td data-label="Жанр"><span class="genre-tag">Детектив</span></td>
+                  <td data-label="Страниц">320</td>
+                  <td><span class="score">9</span></td>
+                  <td><button class="table-btn is-shown" type="button" data-action="toggle-card" data-card="express" aria-pressed="true" aria-label="Показана — скрыть книгу «Убийство в „Восточном экспрессе“» в каталоге">Показана</button></td>
+                </tr>
+                <tr>
+                  <td class="diary-table__num">05</td>
+                  <th scope="row" class="diary-table__book">Цветы для Элджернона</th>
+                  <td data-label="Автор">Дэниел Киз</td>
+                  <td data-label="Жанр"><span class="genre-tag">Фантастика</span></td>
+                  <td data-label="Страниц">320</td>
+                  <td><span class="score">10</span></td>
+                  <td><button class="table-btn is-shown" type="button" data-action="toggle-card" data-card="flowers" aria-pressed="true" aria-label="Показана — скрыть книгу «Цветы для Элджернона» в каталоге">Показана</button></td>
+                </tr>
+                <tr>
+                  <td class="diary-table__num">06</td>
+                  <th scope="row" class="diary-table__book">Дюна</th>
+                  <td data-label="Автор">Фрэнк Герберт</td>
+                  <td data-label="Жанр"><span class="genre-tag">Фантастика</span></td>
+                  <td data-label="Страниц">704</td>
+                  <td><span class="score">10</span></td>
+                  <td><button class="table-btn is-shown" type="button" data-action="toggle-card" data-card="dune" aria-pressed="true" aria-label="Показана — скрыть книгу «Дюна» в каталоге">Показана</button></td>
+                </tr>
+                <tr>
+                  <td class="diary-table__num">07</td>
+                  <th scope="row" class="diary-table__book">Хоббит, или Туда и обратно</th>
+                  <td data-label="Автор">Джон Рональд Руэл Толкин</td>
+                  <td data-label="Жанр"><span class="genre-tag">Фэнтези</span></td>
+                  <td data-label="Страниц">320</td>
+                  <td><span class="score">9</span></td>
+                  <td><button class="table-btn is-shown" type="button" data-action="toggle-card" data-card="hobbit" aria-pressed="true" aria-label="Показана — скрыть книгу «Хоббит, или Туда и обратно» в каталоге">Показана</button></td>
+                </tr>
+                <tr>
+                  <td class="diary-table__num">08</td>
+                  <th scope="row" class="diary-table__book">Гарри Поттер и философский камень</th>
+                  <td data-label="Автор">Джоан Роулинг</td>
+                  <td data-label="Жанр"><span class="genre-tag">Фэнтези</span></td>
+                  <td data-label="Страниц">432</td>
+                  <td><span class="score">9</span></td>
+                  <td><button class="table-btn is-shown" type="button" data-action="toggle-card" data-card="potter" aria-pressed="true" aria-label="Показана — скрыть книгу «Гарри Поттер и философский камень» в каталоге">Показана</button></td>
+                </tr>
+                <tr>
+                  <td class="diary-table__num">09</td>
+                  <th scope="row" class="diary-table__book">Sapiens. Краткая история человечества</th>
+                  <td data-label="Автор">Юваль Ной Харари</td>
+                  <td data-label="Жанр"><span class="genre-tag">Нон-фикшн</span></td>
+                  <td data-label="Страниц">520</td>
+                  <td><span class="score">8</span></td>
+                  <td><button class="table-btn is-shown" type="button" data-action="toggle-card" data-card="sapiens" aria-pressed="true" aria-label="Показана — скрыть книгу «Sapiens. Краткая история человечества» в каталоге">Показана</button></td>
+                </tr>
+                <tr>
+                  <td class="diary-table__num">10</td>
+                  <th scope="row" class="diary-table__book">Стихотворения</th>
+                  <td data-label="Автор">Марина Цветаева</td>
+                  <td data-label="Жанр"><span class="genre-tag">Поэзия</span></td>
+                  <td data-label="Страниц">384</td>
+                  <td><span class="score">10</span></td>
+                  <td><button class="table-btn is-shown" type="button" data-action="toggle-card" data-card="tsvetaeva" aria-pressed="true" aria-label="Показана — скрыть сборник «Стихотворения» Марины Цветаевой в каталоге">Показана</button></td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="4">Итого по подборке</td>
+                  <td>4 184 страницы</td>
+                  <td colspan="2">Средняя оценка — 9,4 / 10</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section order" id="order" aria-labelledby="order-title">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2 class="section__title" id="order-title">Оформим заказ</h2>
+          </div>
+          <p class="section__lead">Добавьте книги в корзину и заполните форму. Ошибки видны сразу, а после проверки появится номер демо-заказа.</p>
+        </div>
+
+        <form class="order-form" id="orderForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label class="field__label" for="orderName">Имя и фамилия <span class="field__required" aria-hidden="true">*</span></label>
+              <input class="field__input" id="orderName" name="name" type="text" required autocomplete="name" placeholder="Вячеслав Мозолевский" data-field="name" aria-describedby="orderNameError">
+              <p class="field__error" id="orderNameError"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="orderEmail">Email <span class="field__required" aria-hidden="true">*</span></label>
+              <input class="field__input" id="orderEmail" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="slava@example.ru" data-field="email" aria-describedby="orderEmailError">
+              <p class="field__error" id="orderEmailError"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="orderCity">Город доставки <span class="field__required" aria-hidden="true">*</span></label>
+              <select class="field__input field__select" id="orderCity" name="city" required data-field="city" aria-describedby="orderCityError">
+                <option value="" selected disabled>Выберите город</option>
+                <option value="Москва">Москва</option>
+                <option value="Санкт-Петербург">Санкт-Петербург</option>
+                <option value="Казань">Казань</option>
+                <option value="Екатеринбург">Екатеринбург</option>
+                <option value="Новосибирск">Новосибирск</option>
+                <option value="Другой город">Другой город</option>
+              </select>
+              <p class="field__error" id="orderCityError"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="orderGift">Книг в подарочной упаковке <span class="field__required" aria-hidden="true">*</span></label>
+              <input class="field__input" id="orderGift" name="giftCount" type="number" required min="0" max="10" step="1" value="0" placeholder="от 0 до 10" data-field="giftCount" aria-describedby="orderGiftHint orderGiftError">
+              <p class="field__hint" id="orderGiftHint">Целое число от 0 до 10. Упакуем в крафт и ленту.</p>
+              <p class="field__error" id="orderGiftError"></p>
+            </div>
+
+            <fieldset class="field field--full" data-field-box="delivery">
+              <legend class="field__label">Способ получения <span class="field__required" aria-hidden="true">*</span></legend>
+              <div class="radio-row">
+                <label class="choice">
+                  <input type="radio" name="delivery" value="courier" checked data-field="delivery">
+                  <span class="choice__mark" aria-hidden="true"></span>
+                  <span class="choice__text"><strong>Курьер</strong><small>1–2 дня по городу</small></span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="delivery" value="pickup" data-field="delivery">
+                  <span class="choice__mark" aria-hidden="true"></span>
+                  <span class="choice__text"><strong>Самовывоз</strong><small>Москва, ул. Тихая, 8</small></span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="delivery" value="post" data-field="delivery">
+                  <span class="choice__mark" aria-hidden="true"></span>
+                  <span class="choice__text"><strong>Почта России</strong><small>3–7 дней по стране</small></span>
+                </label>
+              </div>
+              <p class="field__error" id="orderDeliveryError"></p>
+            </fieldset>
+
+            <div class="field field--full">
+              <label class="field__label" for="orderAddress">Адрес доставки или комментарий <span class="field__required" aria-hidden="true">*</span></label>
+              <textarea class="field__input field__textarea" id="orderAddress" name="address" rows="3" required minlength="10" maxlength="240" placeholder="Улица, дом, квартира или удобное время звонка" data-field="address" aria-describedby="orderAddressError"></textarea>
+              <p class="field__error" id="orderAddressError"></p>
+            </div>
+
+            <div class="field field--full field--checks">
+              <label class="check">
+                <input type="checkbox" id="orderConsent" name="consent" required data-field="consent">
+                <span class="check__box" aria-hidden="true"></span>
+                <span class="check__text">Согласен на обработку персональных данных <span class="field__required" aria-hidden="true">*</span></span>
+              </label>
+              <p class="field__error" id="orderConsentError"></p>
+              <label class="check">
+                <input type="checkbox" id="orderNewsletter" name="newsletter" checked>
+                <span class="check__box" aria-hidden="true"></span>
+                <span class="check__text">Присылать письма о новых поступлениях</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form__footer">
+            <button class="btn btn--primary btn--wide" id="orderSubmit" type="submit" disabled>Подтвердить заказ</button>
+            <p class="form__note" id="formNote">Добавьте книги в корзину и заполните обязательные поля.</p>
+          </div>
+          <div class="form-message" id="formMessage" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="logo logo--light" href="#top">
+          <span class="logo__mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="32" height="32">
+              <path d="M5 7.5c4-1.2 7.5-.8 11 1.3 3.5-2.1 7-2.5 11-1.3v17c-4-1.2-7.5-.8-11 1.3-3.5-2.1-7-2.5-11-1.3v-17Z" fill="#1f3d32"/>
+              <path d="M16 8.8v17" stroke="#f4eee3" stroke-width="1.6"/>
+              <path d="M8.5 12.5h5M18.5 12.5h5M8.5 16.5h5M18.5 16.5h5M8.5 20.5h3.5M20 20.5h3.5" stroke="#f4eee3" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="logo__text">
+            <span class="logo__name">Sapience</span>
+            <span class="logo__sub">книжный магазин</span>
+          </span>
+        </a>
+        <p>Книги, которые хочется оставить себе. Учебный проект студента группы БПИ24-4-РП-1.</p>
+      </div>
+      <div>
+        <h3 class="footer__title">Разделы</h3>
+        <ul class="footer__list">
+          <li><a class="footer__link" href="#catalog">Каталог</a></li>
+          <li><a class="footer__link" href="#diary">Читательский дневник</a></li>
+          <li><a class="footer__link" href="#order">Оформление заказа</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer__title">Контакты</h3>
+        <ul class="footer__list">
+          <li><a class="footer__link" href="mailto:hello@sapience.ru">hello@sapience.ru</a></li>
+          <li>Москва, ул. Тихая, 8</li>
+          <li>Ежедневно, 10:00–21:00</li>
+        </ul>
+      </div>
+      <div class="footer__author" id="author">
+        <h3 class="footer__title">Об авторе</h3>
+        <div class="footer__author-card">
+          <img class="footer__avatar" src="assets/images/avatar.webp" alt="Фото Мозолевского Вячеслава Сергеевича" width="56" height="56" loading="lazy">
+          <div>
+            <p class="footer__author-name">Мозолевский Вячеслав Сергеевич</p>
+            <p class="footer__author-meta">БПИ24-4-РП-1</p>
+          </div>
+        </div>
+        <dl class="footer__facts">
+          <div><dt>Город:</dt><dd>Москва</dd></div>
+          <div><dt>Увлечения:</dt><dd>программирование</dd></div>
+          <div><dt>Любимый предмет:</dt><dd>алгоритмы и структуры данных</dd></div>
+          <div><dt>Номер в списке:</dt><dd>уточняется</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© 2026 Sapience. Учебный проект, не является публичной офертой.</p>
+      <a class="footer__up" href="#top">Наверх <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"></use></svg></a>
+    </div>
+  </footer>
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+  <aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true" inert>
+    <div class="cart__head">
+      <h2 class="cart__title" id="cartTitle">Корзина <span class="cart__title-count" id="cartTitleCount">0</span></h2>
+      <button class="icon-btn" id="cartClose" type="button" aria-label="Закрыть корзину">
+        <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+      </button>
+    </div>
+    <div class="cart__body" id="cartItems"></div>
+    <div class="cart__empty" id="cartEmpty">
+      <p class="cart__empty-title">Пока пусто</p>
+      <p class="cart__empty-text">Добавьте книги из каталога — они появятся здесь.</p>
+      <button class="btn btn--ghost" id="cartEmptyCatalog" type="button">Выбрать книги</button>
+    </div>
+    <div class="cart__foot" id="cartFoot" hidden>
+      <div class="cart__total">
+        <span>Итого</span>
+        <strong id="cartTotal">0 ₽</strong>
+      </div>
+      <a class="btn btn--primary btn--full" href="#order" id="cartCheckout">Перейти к оформлению <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+    </div>
+  </aside>
+
+</body>
+</html>
