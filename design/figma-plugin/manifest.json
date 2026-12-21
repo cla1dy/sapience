@@ -1,0 +1,9 @@
+{
+  "name": "Sapience — слоистый макет",
+  "id": "1849202756394817263",
+  "api": "1.0.0",
+  "main": "code.js",
+  "capabilities": [],
+  "enableProposedApi": false,
+  "editorType": ["figma"]
+}
