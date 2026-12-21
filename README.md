@@ -99,6 +99,8 @@ project/
 
 ## Публикация на GitHub Pages
 
+Сайт опубликован: **https://cla1dy.github.io/sapience/** (HTTPS, GitHub Actions). Репозиторий: **https://github.com/cla1dy/sapience**.
+
 1. Создайте пустой репозиторий `sapience` на GitHub и привяжите его:
 
    ```bash
