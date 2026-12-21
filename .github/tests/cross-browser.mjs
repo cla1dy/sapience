@@ -48,7 +48,9 @@ for (const [engine, browserType] of Object.entries(engines)) {
   await page.waitForTimeout(250);
   check(engine, 'cart closes on Escape', await page.locator('#cart').evaluate((el) => !el.classList.contains('is-open')));
 
-  // Своя книга: createElement/append и remove
+  // Своя книга: createElement/append и remove (форма в раскрывающемся блоке details)
+  await page.locator('#addBook summary').click();
+  await page.waitForTimeout(200);
   await page.locator('#bookTitle').fill('Тихий сад');
   await page.locator('#bookAuthor').fill('Иван Тестов');
   await page.locator('#bookGenre').selectOption('prose');
