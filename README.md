@@ -103,7 +103,7 @@ project/
 - **W3C CSS:** W3C CSS Validator — 0 ошибок, CSS3.
 - **Lighthouse / PageSpeed Insights (mobile):** Performance 100, Accessibility 100, Best Practices 100, SEO 100 (Lighthouse 13.9.0); FCP 0,9 с, LCP 1,9 с, TBT 0 мс, CLS 0, Speed Index 1,2 с.
 - **Консоль:** 0 ошибок при загрузке и работе с каталогом, корзиной, формой и таблицей дневника.
-- **Кроссбраузерность:** автоматический workflow `.github/workflows/cross-browser.yml` («Actions → Cross-browser checks → Run workflow») прогоняет сценарии в Chromium, Firefox и WebKit (движки Chrome/Edge, Firefox и Safari) на опубликованном сайте; отчёт — в логе Actions.
+- **Кроссбраузерность:** автоматический workflow `.github/workflows/cross-browser.yml` («Actions → Cross-browser checks → Run workflow») прогоняет 18 сценариев в Chromium, Firefox и WebKit (движки Chrome/Edge, Firefox и Safari) на опубликованном сайте. Прогон 22.12.2026 — успешно: [лог Actions](https://github.com/cla1dy/sapience/actions/runs/50915863547).
 - **Адаптив и сценарии:** 28/28 функциональных проверок, ширины 320–1920 px без горизонтальных переполнений, три брейкпоинта 600 / 900 / 1200 px.
 
 ## Публикация на GitHub Pages
