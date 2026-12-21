@@ -102,16 +102,16 @@ project/
 1. Создайте пустой репозиторий `sapience` на GitHub и привяжите его:
 
    ```bash
-   git remote add origin https://github.com/<логин>/sapience.git
+   git remote add origin https://github.com/cla1dy/sapience.git
    git push -u origin main
    ```
 
 2. В репозитории откройте **Settings → Pages → Build and deployment** и выберите **GitHub Actions** (workflow `.github/workflows/pages.yml` уже в проекте). Альтернатива: **Deploy from a branch → main → / (root)**.
-3. Через 1–2 минуты сайт откроется по адресу `https://<логин>.github.io/sapience/`, HTTPS включится автоматически.
+3. Через 1–2 минуты сайт откроется по адресу `https://cla1dy.github.io/sapience/`, HTTPS включится автоматически.
 4. После появления домена обновите `og:image` в `index.html` на абсолютный URL:
 
    ```html
-   <meta property="og:image" content="https://<логин>.github.io/sapience/assets/images/og-cover.webp">
+   <meta property="og:image" content="https://cla1dy.github.io/sapience/assets/images/og-cover.webp">
    ```
 
 ## Что заменить перед сдачей
@@ -119,8 +119,8 @@ project/
 - **ФИО и группа** уже указаны: Мозолевский Вячеслав Сергеевич, БПИ24-4-РП-1.
 - **Данные автора:** фото лежит в `assets/images/avatar.webp`, город, увлечения и любимый предмет уже указаны. Номер в списке пока стоит как «уточняется» — замените его в `index.html` (блок `#author`) на фактический номер.
 - **Макет Figma:** [Sapience — макет](https://www.figma.com/design/L2xx3gt04FMLmjfVO6g9zk/Sapience-%E2%80%94-%D0%BC%D0%B0%D0%BA%D0%B5%D1%82) — доступен по ссылке для просмотра. Страницы: `Desktop · 1440` (полная главная со всеми секциями), `Mobile · 390` (полная мобильная версия), `Components` (палитра, типографика, компоненты и состояния). Всё на слоях; исходники, плагин и превью лежат в `design/`.
-- **Паспорт проекта:** готовые файлы `PASSPORT.DOCX` и `PASSPORT.pdf` лежат в папке проекта. Таблица данных оформлена как в примере (ФИО, группа, город, увлечения, фото, тип сайта, цветовая схема): строка «Номер в списке» убрана, поле «Фото» заполнено текстом, а само фото используется на сайте как аватар. Ссылка на Figma уже вписана; в ссылках GitHub замените заглушку `<логин>` на свою после публикации.
-- **Ссылки** на GitHub и сайт добавляются после публикации (в паспорте пока заглушка `<логин>`).
+- **Паспорт проекта:** готовые файлы `PASSPORT.DOCX` и `PASSPORT.pdf` лежат в папке проекта. Таблица данных оформлена как в примере (ФИО, группа, город, увлечения, фото, тип сайта, цветовая схема): строка «Номер в списке» убрана, поле «Фото» заполнено текстом, а само фото используется на сайте как аватар. Ссылки на Figma и GitHub уже вписаны.
+- **Ссылки:** репозиторий — https://github.com/cla1dy/sapience, сайт — https://cla1dy.github.io/sapience/ (после пуша и деплоя).
 
 ## Материалы и лицензии
 
